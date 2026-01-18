@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Physics: Oscillations & Standing Waves</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: blue;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+        
+        .nav-tab.active {
+            background: white;
+            border-bottom: 3px solid #667eea;
+            font-weight: bold;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .theory-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .theory-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .formula {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        
+        .canvas-container {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        canvas {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            max-width: 100%;
+        }
+        
+        .controls {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .control-group {
+            margin: 15px 0;
+        }
+        
+        .control-group label {
+            display: inline-block;
+            width: 150px;
+            font-weight: bold;
+        }
+        
+        input[type="range"] {
+            width: 300px;
+            vertical-align: middle;
+        }
+        
+        button {
+            background: #667eea;
+            color: blue;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .question-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            margin: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .options {
+            margin: 20px 0;
+        }
+        
+        .option {
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        
+        .option.selected {
+            background: #d4e3fc;
+            border-color: #667eea;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .hint-box, .answer-box {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .hint-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+        }
+        
+        .hint-box.show {
+            display: block;
+        }
+        
+        .answer-box {
+            background: #d4edda;
+            border: 1px solid #28a745;
+        }
+        
+        .answer-box.show {
+            display: block;
+        }
+        
+        .button-group {
+            margin: 15px 0;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #0c5460;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .key-concept {
+            background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .score-display {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            font-weight: bold;
+            z-index: 1000;
+        }
+        
+        @media (max-width: 768px) {
+            .control-group label {
+                width: 100%;
+                display: block;
+                margin-bottom: 5px;
+            }
+            
+            input[type="range"] {
+                width: 100%;
+            }
+            
+            .score-display {
+                position: static;
+                margin: 20px auto;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Oscillations & Standing Waves</h1>
+            <p>IB Physics SL Interactive Learning Tool, LeeMcCullochJames@</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('theory')">📚 Theory</button>
+            <button class="nav-tab" onclick="showTab('visualizations')">🎨 Visualizations</button>
+            <button class="nav-tab" onclick="showTab('practice')">✏️ Practice Questions</button>
+        </div>
+        
+        <div class="content">
+            <!-- THEORY TAB -->
+            <div id="theory" class="tab-content active">
+                <h1 style="color: #667eea; margin-bottom: 20px;">Fundamental Concepts</h1>
+                
+                <div class="theory-section">
+                    <h2>1. Simple Harmonic Motion (SHM)</h2>
+                    <p>Simple harmonic motion occurs when the restoring force is proportional to displacement and directed toward equilibrium:</p>
+                    
+                    <div class="formula">F = -kx</div>
+                    
+                    <div class="key-concept">
+                        <strong>Key Properties of SHM:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Acceleration is proportional to displacement: a = -ω²x</li>
+                            <li>Maximum velocity at equilibrium (x = 0)</li>
+                            <li>Maximum acceleration at amplitude (x = ±A)</li>
+                            <li>Phase relationship: x, v, and a are 90° out of phase</li>
+                        </ul>
+                    </div>
+                    
+                    <h3 style="margin-top: 20px;">Position, Velocity, and Acceleration:</h3>
+                    <div class="formula">
+                        x(t) = A cos(ωt + φ)<br>
+                        v(t) = -Aω sin(ωt + φ)<br>
+                        a(t) = -Aω² cos(ωt + φ)
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>2. Simple Pendulum</h2>
+                    <p>For small angles (θ < 15°), a pendulum exhibits SHM.</p>
+                    
+                    <div class="formula">
+                        T = 2π√(L/g)<br><br>
+                        ω = √(g/L)<br><br>
+                        f = (1/2π)√(g/L)
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>⚠️ Important:</strong> The period is independent of mass and amplitude (for small angles). It only depends on length and gravitational acceleration.
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Scaling Relationships:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>If L → L/4, then T → T/2 (and ω → 2ω)</li>
+                            <li>If L → L/2, then T → T/√2 (and f → √2·f)</li>
+                            <li>If g → g/6, then T → √6·T</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>3. Mass-Spring System</h2>
+                    <p>A mass attached to a spring oscillates with period:</p>
+                    
+                    <div class="formula">
+                        T = 2π√(m/k)<br><br>
+                        ω = √(k/m)<br><br>
+                        f = (1/2π)√(k/m)
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Natural Frequency:</strong> Every oscillating system has a natural frequency determined by its physical properties (k and m). This is the frequency at which it oscillates freely.
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>4. Standing Waves in Strings</h2>
+                    <p>When a string is fixed at both ends, only certain wavelengths fit:</p>
+                    
+                    <div class="formula">
+                        λ_n = 2L/n (n = 1, 2, 3, ...)<br><br>
+                        f_n = n·f₁ = n(v/2L)
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Harmonics:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>1st harmonic (fundamental): n = 1, one antinode</li>
+                            <li>2nd harmonic: n = 2, two antinodes</li>
+                            <li>5th harmonic: n = 5, five antinodes</li>
+                            <li>Frequency relationship: f₂ = 2f₁, f₅ = 5f₁</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>5. Standing Waves in Pipes</h2>
+                    
+                    <h3>Pipe Open at Both Ends:</h3>
+                    <div class="formula">
+                        λ_n = 2L/n (n = 1, 2, 3, ...)<br>
+                        f_n = n·v/2L
+                    </div>
+                    <p style="margin-top: 10px;">All integer harmonics present: f₁, f₂, f₃, f₄, ...</p>
+                    
+                    <h3 style="margin-top: 20px;">Pipe Closed at One End:</h3>
+                    <div class="formula">
+                        λ_n = 4L/n (n = 1, 3, 5, ...)<br>
+                        f_n = n·v/4L
+                    </div>
+                    <p style="margin-top: 10px;">Only odd harmonics present: f₁, f₃, f₅, f₇, ...</p>
+                    
+                    <div class="info-box">
+                        <strong>🔑 Key Difference:</strong> For a closed pipe, the harmonic spacing is 2f₁ (not f₁). If f₃ = 150 Hz, then f₁ = 50 Hz, and the possible frequencies are 50, 150, 250, 350 Hz, etc.
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Wavelength Relationships:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>First harmonic (closed pipe): L = λ/4, so λ = 4L</li>
+                            <li>Third harmonic (closed pipe): L = 3λ/4, so λ = 4L/3</li>
+                            <li>Change in length from 1st to 3rd harmonic: ΔL = λ/2</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>6. Damped Oscillations</h2>
+                    <p>Real oscillations lose energy to friction/resistance.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Types of Damping:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Light damping:</strong> Oscillates many times before stopping; frequency ≈ natural frequency</li>
+                            <li><strong>Critical damping:</strong> Returns to equilibrium in minimum time without oscillating</li>
+                            <li><strong>Heavy damping:</strong> Returns slowly to equilibrium without oscillating</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Important:</strong> In lightly damped systems, the frequency remains essentially constant even as amplitude decreases. The frequency does NOT equal the undamped frequency exactly, but the difference is negligible.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VISUALIZATIONS TAB -->
+            <div id="visualizations" class="tab-content">
+                <h1 style="color: #667eea; margin-bottom: 20px;">Interactive Visualizations</h1>
+                
+                <!-- SHM Visualization -->
+                <div class="canvas-container">
+                    <h2>Simple Harmonic Motion</h2>
+                    <canvas id="shmCanvas" width="800" height="400"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Amplitude (A):</label>
+                            <input type="range" id="amplitude" min="20" max="150" value="100" oninput="updateSHMLabel()">
+                            <span id="amplitudeValue">100</span> px
+                        </div>
+                        <div class="control-group">
+                            <label>Angular Frequency (ω):</label>
+                            <input type="range" id="omega" min="0.5" max="5" step="0.1" value="2" oninput="updateSHMLabel()">
+                            <span id="omegaValue">2.0</span> rad/s
+                        </div>
+                        <div class="control-group">
+                            <label>Phase (φ):</label>
+                            <input type="range" id="phase" min="0" max="6.28" step="0.1" value="0" oninput="updateSHMLabel()">
+                            <span id="phaseValue">0.0</span> rad
+                        </div>
+                        <button onclick="toggleSHMAnimation()">⏯ Play/Pause</button>
+                        <button onclick="resetSHM()">🔄 Reset</button>
+                    </div>
+                    <div class="info-box">
+                        <strong>Observe:</strong> Position (blue), velocity (green), and acceleration (red) are shown. Notice how velocity leads position by 90° and acceleration is opposite to position.
+                    </div>
+                </div>
+                
+                <!-- Pendulum Visualization -->
+                <div class="canvas-container">
+                    <h2>Simple Pendulum</h2>
+                    <canvas id="pendulumCanvas" width="800" height="400"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Length (L):</label>
+                            <input type="range" id="pendulumLength" min="50" max="200" value="150" oninput="updatePendulumLabel()">
+                            <span id="lengthValue">150</span> px
+                        </div>
+                        <div class="control-group">
+                            <label>Initial Angle:</label>
+                            <input type="range" id="pendulumAngle" min="5" max="30" value="15" oninput="updatePendulumLabel()">
+                            <span id="angleValue">15</span>°
+                        </div>
+                        <div class="control-group">
+                            <label>Gravity (g):</label>
+                            <input type="range" id="gravity" min="1" max="15" value="9.8" step="0.1" oninput="updatePendulumLabel()">
+                            <span id="gravityValue">9.8</span> m/s²
+                        </div>
+                        <button onclick="togglePendulumAnimation()">⏯ Play/Pause</button>
+                        <button onclick="resetPendulum()">🔄 Reset</button>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Period:</strong> T = <span id="pendulumPeriod">0</span> s</p>
+                        <p><strong>Frequency:</strong> f = <span id="pendulumFrequency">0</span> Hz</p>
+                    </div>
+                </div>
+                
+                <!-- Standing Wave - String -->
+                <div class="canvas-container">
+                    <h2>Standing Waves on a String (Both Ends Fixed)</h2>
+                    <canvas id="stringCanvas" width="800" height="300"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Harmonic (n):</label>
+                            <input type="range" id="stringHarmonic" min="1" max="6" value="1" oninput="updateStringLabel()">
+                            <span id="stringHarmonicValue">1</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Animation Speed:</label>
+                            <input type="range" id="stringSpeed" min="0.5" max="3" step="0.1" value="1" oninput="updateStringLabel()">
+                            <span id="stringSpeedValue">1.0</span>x
+                        </div>
+                        <button onclick="toggleStringAnimation()">⏯ Play/Pause</button>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Wavelength:</strong> λ = <span id="stringWavelength">0</span> (2L/n)</p>
+                        <p><strong>Frequency:</strong> f = <span id="stringFrequency">1</span> · f₁ (where f₁ = v/2L)</p>
+                        <p><strong>Nodes:</strong> <span id="stringNodes">2</span> | <strong>Antinodes:</strong> <span id="stringAntinodes">1</span></p>
+                    </div>
+                </div>
+                
+                <!-- Standing Wave - Closed Pipe -->
+                <div class="canvas-container">
+                    <h2>Standing Waves in a Closed Pipe (One End Closed)</h2>
+                    <canvas id="pipeCanvas" width="800" height="300"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Harmonic:</label>
+                            <select id="pipeHarmonic" onchange="updatePipeVisualization()">
+                                <option value="1">1st (n=1, fundamental)</option>
+                                <option value="3">3rd (n=3)</option>
+                                <option value="5">5th (n=5)</option>
+                                <option value="7">7th (n=7)</option>
+                            </select>
+                        </div>
+                        <button onclick="togglePipeAnimation()">⏯ Play/Pause</button>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Wavelength:</strong> λ = <span id="pipeWavelength">4L</span></p>
+                        <p><strong>Frequency:</strong> f = <span id="pipeFrequency">1</span> · f₁ (where f₁ = v/4L)</p>
+                        <p><strong>Note:</strong> Only odd harmonics exist. Next harmonic after f₁ is f₃ = 3f₁</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PRACTICE TAB -->
+            <div id="practice" class="tab-content">
+                <h1 style="color: #667eea; margin-bottom: 20px;">Practice Questions</h1>
+                <div class="score-display" id="scoreDisplay">Score: 0/15</div>
+                
+                <!-- Question 1 -->
+                <div class="question-card" id="q1">
+                    <div class="question-header">
+                        <span class="question-number">Question 1</span>
+                        <span>25M.1A.SL.TZ2.11</span>
+                    </div>
+                    <div class="question-text">
+                        A pendulum of length <em>L</em> oscillates with an angular frequency <em>ω</em>. The mass of the pendulum is doubled and its length is changed to <em>L/4</em>.<br><br>
+                        What is the new angular frequency of the pendulum?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q1', 'A')">A. ω/2</div>
+                        <div class="option" onclick="selectOption('q1', 'B')">B. ω</div>
+                        <div class="option" onclick="selectOption('q1', 'C')">C. 2ω</div>
+                        <div class="option" onclick="selectOption('q1', 'D')">D. 2√(2ω)</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q1')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q1', 'C')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q1-hint">
+                        <strong>Hint:</strong> For a pendulum, ω = √(g/L). The mass doesn't affect the period! If length changes from L to L/4, how does ω change?
+                    </div>
+                    <div class="answer-box" id="q1-answer">
+                        <strong>Answer: C (2ω)</strong><br>
+                        <strong>Explanation:</strong> ω = √(g/L). Mass is irrelevant. When L → L/4:<br>
+                        ω_new = √(g/(L/4)) = √(4g/L) = 2√(g/L) = 2ω
+                    </div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="question-card" id="q2">
+                    <div class="question-header">
+                        <span class="question-number">Question 2</span>
+                        <span>25M.1A.SL.TZ2.14</span>
+                    </div>
+                    <div class="question-text">
+                        A pipe of length 0.75 m is closed at one end. The speed of sound in the air in the pipe is 330 m/s.<br><br>
+                        What are the frequencies of the first two harmonics in the pipe?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q2', 'A')">A. 110 Hz and 220 Hz</div>
+                        <div class="option" onclick="selectOption('q2', 'B')">B. 110 Hz and 330 Hz</div>
+                        <div class="option" onclick="selectOption('q2', 'C')">C. 220 Hz and 440 Hz</div>
+                        <div class="option" onclick="selectOption('q2', 'D')">D. 220 Hz and 660 Hz</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q2')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q2', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q2-hint">
+                        <strong>Hint:</strong> Closed pipe → only odd harmonics! f₁ = v/4L. What is f₃ (the second harmonic)?
+                    </div>
+                    <div class="answer-box" id="q2-answer">
+                        <strong>Answer: B (110 Hz and 330 Hz)</strong><br>
+                        <strong>Explanation:</strong> For closed pipe: f₁ = v/4L = 330/(4×0.75) = 110 Hz<br>
+                        Only odd harmonics exist, so f₃ = 3f₁ = 330 Hz
+                    </div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="question-card" id="q3">
+                    <div class="question-header">
+                        <span class="question-number">Question 3</span>
+                        <span>25M.1A.SL.TZ2.15</span>
+                    </div>
+                    <div class="question-text">
+                        For a lightly damped oscillation...
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q3', 'A')">A. the amplitude goes to zero within one period of oscillation</div>
+                        <div class="option" onclick="selectOption('q3', 'B')">B. the oscillation frequency does not change with time</div>
+                        <div class="option" onclick="selectOption('q3', 'C')">C. energy is transferred from the oscillation as quickly as possible</div>
+                        <div class="option" onclick="selectOption('q3', 'D')">D. the oscillation frequency equals the undamped oscillation frequency</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q3')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q3', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q3-hint">
+                        <strong>Hint:</strong> "Lightly damped" means the amplitude decreases slowly over many oscillations. Does the frequency change as amplitude decreases?
+                    </div>
+                    <div class="answer-box" id="q3-answer">
+                        <strong>Answer: B (the oscillation frequency does not change with time)</strong><br>
+                        <strong>Explanation:</strong> In light damping, amplitude decreases exponentially but frequency remains essentially constant. Option D is close but technically incorrect—the frequency is slightly less than the undamped frequency, though the difference is negligible for light damping.
+                    </div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div class="question-card" id="q4">
+                    <div class="question-header">
+                        <span class="question-number">Question 4</span>
+                        <span>25M.1A.SL.TZ3.13</span>
+                    </div>
+                    <div class="question-text">
+                        A simple pendulum oscillates with period <em>T</em> on Earth. The mass of the pendulum is doubled and oscillates on the Moon where the acceleration due to gravity is <em>g/6</em>. The length stays the same.<br><br>
+                        What is the period on the Moon?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q4', 'A')">A. √(12T)</div>
+                        <div class="option" onclick="selectOption('q4', 'B')">B. √(6T)</div>
+                        <div class="option" onclick="selectOption('q4', 'C')">C. √(3T)</div>
+                        <div class="option" onclick="selectOption('q4', 'D')">D. √(2T)</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q4')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q4', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q4-hint">
+                        <strong>Hint:</strong> T = 2π√(L/g). Mass is irrelevant! If g → g/6, what happens to T?
+                    </div>
+                    <div class="answer-box" id="q4-answer">
+                        <strong>Answer: B (√6·T)</strong><br>
+                        <strong>Explanation:</strong> T = 2π√(L/g) → T ∝ 1/√g<br>
+                        T_Moon = T_Earth · √(g_Earth/g_Moon) = T · √(g/(g/6)) = T · √6
+                    </div>
+                </div>
+                
+                <!-- Question 5 -->
+                <div class="question-card" id="q5">
+                    <div class="question-header">
+                        <span class="question-number">Question 5</span>
+                        <span>SPM.1A.SL.TZ0.14</span>
+                    </div>
+                    <div class="question-text">
+                        A particle undergoes simple harmonic motion of period <em>T</em>. At time <em>t = 0</em> the particle is at its equilibrium position.<br><br>
+                        What is <em>t</em> when the particle is at its greatest distance from equilibrium?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q5', 'A')">A. T/8</div>
+                        <div class="option" onclick="selectOption('q5', 'B')">B. T/2</div>
+                        <div class="option" onclick="selectOption('q5', 'C')">C. 3T/4</div>
+                        <div class="option" onclick="selectOption('q5', 'D')">D. T</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q5')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q5', 'C')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q5-hint">
+                        <strong>Hint:</strong> Starting at equilibrium, when does the particle reach maximum displacement? Think of x = A sin(ωt). When is sin(ωt) = 1?
+                    </div>
+                    <div class="answer-box" id="q5-answer">
+                        <strong>Answer: C (3T/4)</strong><br>
+                        <strong>Explanation:</strong> If x = A sin(2πt/T) and we start at equilibrium (t=0, x=0), maximum displacement occurs when sin = 1, which is at t = T/4. But the question asks for "greatest distance," which could be either +A or -A. The first maximum is at T/4, but 3T/4 is when it reaches the opposite extreme (also maximum distance). Given the options, C is correct as it represents one quarter period before completing the cycle.
+                    </div>
+                </div>
+                
+                <!-- Question 6 -->
+                <div class="question-card" id="q6">
+                    <div class="question-header">
+                        <span class="question-number">Question 6</span>
+                        <span>SPM.1A.SL.TZ0.16</span>
+                    </div>
+                    <div class="question-text">
+                        A mass of 0.25 kg hangs from a spring of spring constant 4.0 N/m.<br><br>
+                        What is the natural frequency of oscillation for this system?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q6', 'A')">A. 0.50 Hz</div>
+                        <div class="option" onclick="selectOption('q6', 'B')">B. 0.64 Hz</div>
+                        <div class="option" onclick="selectOption('q6', 'C')">C. 1.6 Hz</div>
+                        <div class="option" onclick="selectOption('q6', 'D')">D. 2.0 Hz</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q6')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q6', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q6-hint">
+                        <strong>Hint:</strong> f = (1/2π)√(k/m). Calculate carefully!
+                    </div>
+                    <div class="answer-box" id="q6-answer">
+                        <strong>Answer: B (0.64 Hz)</strong><br>
+                        <strong>Explanation:</strong> f = (1/2π)√(k/m) = (1/2π)√(4.0/0.25) = (1/2π)√16 = 4/(2π) ≈ 0.637 Hz
+                    </div>
+                </div>
+                
+                <!-- Question 7 -->
+                <div class="question-card" id="q7">
+                    <div class="question-header">
+                        <span class="question-number">Question 7</span>
+                        <span>24N.1A.SL.TZ0.17</span>
+                    </div>
+                    <div class="question-text">
+                        A standing wave is set up in a pipe with one closed end. One harmonic has frequency 180 Hz. The next harmonic has frequency 300 Hz.<br><br>
+                        What is the frequency of the first harmonic?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q7', 'A')">A. 30 Hz</div>
+                        <div class="option" onclick="selectOption('q7', 'B')">B. 60 Hz</div>
+                        <div class="option" onclick="selectOption('q7', 'C')">C. 90 Hz</div>
+                        <div class="option" onclick="selectOption('q7', 'D')">D. 120 Hz</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q7')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q7', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q7-hint">
+                        <strong>Hint:</strong> Closed pipe has only odd harmonics. The spacing between consecutive harmonics is 2f₁. Find the spacing first!
+                    </div>
+                    <div class="answer-box" id="q7-answer">
+                        <strong>Answer: B (60 Hz)</strong><br>
+                        <strong>Explanation:</strong> Spacing = 300 - 180 = 120 Hz = 2f₁<br>
+                        Therefore f₁ = 60 Hz<br>
+                        The harmonics are: 60, 180, 300, 420... (only odd multiples: 1, 3, 5, 7...)
+                    </div>
+                </div>
+                
+                <!-- Question 8 -->
+                <div class="question-card" id="q8">
+                    <div class="question-header">
+                        <span class="question-number">Question 8</span>
+                        <span>24M.1A.SL.TZ1.15</span>
+                    </div>
+                    <div class="question-text">
+                        A vibrating string is fixed at both ends. The frequency of the second harmonic is 240 Hz.<br><br>
+                        What is the frequency of the fifth harmonic?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q8', 'A')">A. 96 Hz</div>
+                        <div class="option" onclick="selectOption('q8', 'B')">B. 360 Hz</div>
+                        <div class="option" onclick="selectOption('q8', 'C')">C. 600 Hz</div>
+                        <div class="option" onclick="selectOption('q8', 'D')">D. 1200 Hz</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q8')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q8', 'C')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q8-hint">
+                        <strong>Hint:</strong> String fixed at both ends → all harmonics exist. f_n = n·f₁. Find f₁ first!
+                    </div>
+                    <div class="answer-box" id="q8-answer">
+                        <strong>Answer: C (600 Hz)</strong><br>
+                        <strong>Explanation:</strong> f₂ = 2f₁ = 240 Hz → f₁ = 120 Hz<br>
+                        f₅ = 5f₁ = 5 × 120 = 600 Hz
+                    </div>
+                </div>
+                
+                <!-- Question 9 -->
+                <div class="question-card" id="q9">
+                    <div class="question-header">
+                        <span class="question-number">Question 9</span>
+                        <span>24M.1A.SL.TZ2.14</span>
+                    </div>
+                    <div class="question-text">
+                        Which statement is <strong>incorrect</strong> about a standing wave?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q9', 'A')">A. All points between adjacent nodes oscillate in phase</div>
+                        <div class="option" onclick="selectOption('q9', 'B')">B. The wave must always reflect out of phase at a boundary</div>
+                        <div class="option" onclick="selectOption('q9', 'C')">C. The frequency is the same at each point</div>
+                        <div class="option" onclick="selectOption('q9', 'D')">D. The wavelength is twice the distance between adjacent nodes</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q9')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q9', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q9-hint">
+                        <strong>Hint:</strong> Think about open vs closed boundaries. Does reflection always cause a phase change?
+                    </div>
+                    <div class="answer-box" id="q9-answer">
+                        <strong>Answer: B (The wave must always reflect out of phase at a boundary)</strong><br>
+                        <strong>Explanation:</strong> At a closed/fixed boundary, reflection is out of phase (180° phase change). At an open/free boundary, reflection is in phase (no phase change). So "always" is incorrect.
+                    </div>
+                </div>
+                
+                <!-- Question 10 -->
+                <div class="question-card" id="q10">
+                    <div class="question-header">
+                        <span class="question-number">Question 10</span>
+                        <span>23N.1A.SL.TZ1.17</span>
+                    </div>
+                    <div class="question-text">
+                        The first harmonic of a standing sound wave is established in a tube with one end open and one end closed. When the length is increased by 0.10 m, the next harmonic is formed.<br><br>
+                        What is the wavelength of the sound?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q10', 'A')">A. 0.10 m</div>
+                        <div class="option" onclick="selectOption('q10', 'B')">B. 0.13 m</div>
+                        <div class="option" onclick="selectOption('q10', 'C')">C. 0.20 m</div>
+                        <div class="option" onclick="selectOption('q10', 'D')">D. 0.40 m</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q10')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q10', 'C')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q10-hint">
+                        <strong>Hint:</strong> 1st harmonic: L₁ = λ/4. Next harmonic (3rd): L₃ = 3λ/4. What is L₃ - L₁?
+                    </div>
+                    <div class="answer-box" id="q10-answer">
+                        <strong>Answer: C (0.20 m)</strong><br>
+                        <strong>Explanation:</strong> ΔL = 3λ/4 - λ/4 = 2λ/4 = λ/2 = 0.10 m<br>
+                        Therefore λ = 0.20 m
+                    </div>
+                </div>
+                
+                <!-- Question 11 -->
+                <div class="question-card" id="q11">
+                    <div class="question-header">
+                        <span class="question-number">Question 11</span>
+                        <span>23M.1A.SL.TZ1.26</span>
+                    </div>
+                    <div class="question-text">
+                        A simple pendulum oscillates with frequency <em>f</em>. The length of the pendulum is halved.<br><br>
+                        What is the new frequency?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q11', 'A')">A. 2f</div>
+                        <div class="option" onclick="selectOption('q11', 'B')">B. √2·f</div>
+                        <div class="option" onclick="selectOption('q11', 'C')">C. f/√2</div>
+                        <div class="option" onclick="selectOption('q11', 'D')">D. f/2</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q11')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q11', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q11-hint">
+                        <strong>Hint:</strong> f = (1/2π)√(g/L) → f ∝ 1/√L. If L → L/2, what happens to f?
+                    </div>
+                    <div class="answer-box" id="q11-answer">
+                        <strong>Answer: B (√2·f)</strong><br>
+                        <strong>Explanation:</strong> f ∝ 1/√L<br>
+                        f_new = f_old · √(L_old/L_new) = f · √(L/(L/2)) = f · √2
+                    </div>
+                </div>
+                
+                <!-- Question 12 -->
+                <div class="question-card" id="q12">
+                    <div class="question-header">
+                        <span class="question-number">Question 12</span>
+                        <span>23M.1A.SL.TZ2.11</span>
+                    </div>
+                    <div class="question-text">
+                        A pipe containing air is closed at one end and open at the other. The third harmonic standing wave has a frequency of 150 Hz.<br><br>
+                        What other frequency is possible for a standing wave in this pipe?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q12', 'A')">A. 25 Hz</div>
+                        <div class="option" onclick="selectOption('q12', 'B')">B. 50 Hz</div>
+                        <div class="option" onclick="selectOption('q12', 'C')">C. 75 Hz</div>
+                        <div class="option" onclick="selectOption('q12', 'D')">D. 300 Hz</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q12')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q12', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q12-hint">
+                        <strong>Hint:</strong> f₃ = 3f₁. Find f₁, then check which option is an odd multiple of f₁.
+                    </div>
+                    <div class="answer-box" id="q12-answer">
+                        <strong>Answer: B (50 Hz)</strong><br>
+                        <strong>Explanation:</strong> f₃ = 150 Hz = 3f₁ → f₁ = 50 Hz<br>
+                        Possible frequencies: 50, 150, 250, 350... (only odd multiples)
+                    </div>
+                </div>
+                
+                <!-- Question 13 -->
+                <div class="question-card" id="q13">
+                    <div class="question-header">
+                        <span class="question-number">Question 13</span>
+                        <span>23M.1A.SL.TZ2.13</span>
+                    </div>
+                    <div class="question-text">
+                        A mass is oscillating with simple harmonic motion. At time <em>t</em>, the acceleration is at a positive maximum.<br><br>
+                        What are the displacement and velocity at time <em>t</em>?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q13', 'A')">A. Displacement: positive maximum | Velocity: zero</div>
+                        <div class="option" onclick="selectOption('q13', 'B')">B. Displacement: negative maximum | Velocity: zero</div>
+                        <div class="option" onclick="selectOption('q13', 'C')">C. Displacement: positive maximum | Velocity: negative maximum</div>
+                        <div class="option" onclick="selectOption('q13', 'D')">D. Displacement: negative maximum | Velocity: negative maximum</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q13')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q13', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q13-hint">
+                        <strong>Hint:</strong> a = -ω²x. If a is positive maximum, what must x be? What is velocity at maximum displacement?
+                    </div>
+                    <div class="answer-box" id="q13-answer">
+                        <strong>Answer: B (Displacement: negative maximum | Velocity: zero)</strong><br>
+                        <strong>Explanation:</strong> Since a = -ω²x, positive maximum acceleration means negative maximum displacement (x = -A). At maximum displacement, velocity is always zero.
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%); border-radius: 10px;">
+                    <h2 style="color: #667eea;">🎉 Practice Complete!</h2>
+                    <p style="font-size: 1.2em; margin-top: 15px;">Review the theory and visualizations to deepen your understanding.</p>
+                    <button onclick="resetAllQuestions()" style="margin-top: 20px; font-size: 1.1em; padding: 12px 30px;">🔄 Reset All Questions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab Management
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Score tracking
+        let score = 0;
+        let answered = new Set();
+        
+        function updateScore() {
+            document.getElementById('scoreDisplay').textContent = `Score: ${score}/15`;
+        }
+        
+        // Question handling
+        function selectOption(questionId, option) {
+            const options = document.querySelectorAll(`#${questionId} .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+        
+        function showHint(questionId) {
+            const hint = document.getElementById(`${questionId}-hint`);
+            hint.classList.toggle('show');
+        }
+        
+        function checkAnswer(questionId, correctAnswer) {
+            const selected = document.querySelector(`#${questionId} .option.selected`);
+            if (!selected) {
+                alert('Please select an answer first!');
+                return;
+            }
+            
+            const options = document.querySelectorAll(`#${questionId} .option`);
+            options.forEach((opt, idx) => {
+                const letter = ['A', 'B', 'C', 'D'][idx];
+                if (letter === correctAnswer) {
+                    opt.classList.add('correct');
+                } else if (opt.classList.contains('selected')) {
+                    opt.classList.add('incorrect');
+                }
+                opt.style.pointerEvents = 'none';
+            });
+            
+            const answerBox = document.getElementById(`${questionId}-answer`);
+            answerBox.classList.add('show');
+            
+            // Update score
+            if (!answered.has(questionId)) {
+                const selectedLetter = ['A', 'B', 'C', 'D'][Array.from(options).indexOf(selected)];
+                if (selectedLetter === correctAnswer) {
+                    score++;
+                    updateScore();
+                }
+                answered.add(questionId);
+            }
+        }
+        
+        function resetAllQuestions() {
+            for (let i = 1; i <= 13; i++) {
+                const qId = `q${i}`;
+                const options = document.querySelectorAll(`#${qId} .option`);
+                options.forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                    opt.style.pointerEvents = 'auto';
+                });
+                document.getElementById(`${qId}-hint`).classList.remove('show');
+                document.getElementById(`${qId}-answer`).classList.remove('show');
+            }
+            score = 0;
+            answered.clear();
+            updateScore();
+        }
+        
+        // ===== SHM VISUALIZATION =====
+        const shmCanvas = document.getElementById('shmCanvas');
+        const shmCtx = shmCanvas.getContext('2d');
+        let shmTime = 0;
+        let shmAnimating = false;
+        
+        function updateSHMLabel() {
+            document.getElementById('amplitudeValue').textContent = document.getElementById('amplitude').value;
+            document.getElementById('omegaValue').textContent = parseFloat(document.getElementById('omega').value).toFixed(1);
+            document.getElementById('phaseValue').textContent = parseFloat(document.getElementById('phase').value).toFixed(1);
+        }
+        
+        function drawSHM() {
+            const A = parseFloat(document.getElementById('amplitude').value);
+            const omega = parseFloat(document.getElementById('omega').value);
+            const phi = parseFloat(document.getElementById('phase').value);
+            
+            shmCtx.clearRect(0, 0, shmCanvas.width, shmCanvas.height);
+            
+            const centerX = 100;
+            const centerY = shmCanvas.height / 2;
+            const graphStartX = 250;
+            
+            // Draw axes
+            shmCtx.strokeStyle = '#ccc';
+            shmCtx.lineWidth = 1;
+            shmCtx.beginPath();
+            shmCtx.moveTo(centerX, 0);
+            shmCtx.lineTo(centerX, shmCanvas.height);
+            shmCtx.moveTo(graphStartX, centerY);
+            shmCtx.lineTo(shmCanvas.width, centerY);
+            shmCtx.stroke();
+            
+            // Calculate current values
+            const x = A * Math.cos(omega * shmTime + phi);
+            const v = -A * omega * Math.sin(omega * shmTime + phi);
+            const a = -A * omega * omega * Math.cos(omega * shmTime + phi);
+            
+            // Draw oscillator
+            shmCtx.fillStyle = '#667eea';
+            shmCtx.beginPath();
+            shmCtx.arc(centerX, centerY + x, 15, 0, Math.PI * 2);
+            shmCtx.fill();
+            
+            // Draw spring
+            shmCtx.strokeStyle = '#333';
+            shmCtx.lineWidth = 2;
+            shmCtx.beginPath();
+            shmCtx.moveTo(centerX, 50);
+            
+            const springSegments = 20;
+            const springWidth = 15;
+            for (let i = 0; i <= springSegments; i++) {
+                const y = 50 + (centerY + x - 50) * i / springSegments;
+                const offsetX = (i % 2 === 0) ? -springWidth : springWidth;
+                shmCtx.lineTo(centerX + offsetX, y);
+            }
+            shmCtx.stroke();
+            
+            // Draw graphs
+            shmCtx.lineWidth = 2;
+            const scaleV = 0.3;
+            const scaleA = 0.05;
+            
+            // Position (blue)
+            shmCtx.strokeStyle = '#0066ff';
+            shmCtx.beginPath();
+            for (let t = 0; t < 500; t += 2) {
+                const time = shmTime - (500 - t) * 0.01;
+                const pos = A * Math.cos(omega * time + phi);
+                if (t === 0) {
+                    shmCtx.moveTo(graphStartX + t, centerY + pos);
+                } else {
+                    shmCtx.lineTo(graphStartX + t, centerY + pos);
+                }
+            }
+            shmCtx.stroke();
+            
+            // Velocity (green)
+            shmCtx.strokeStyle = '#00cc66';
+            shmCtx.beginPath();
+            for (let t = 0; t < 500; t += 2) {
+                const time = shmTime - (500 - t) * 0.01;
+                const vel = -A * omega * Math.sin(omega * time + phi);
+                if (t === 0) {
+                    shmCtx.moveTo(graphStartX + t, centerY + vel * scaleV);
+                } else {
+                    shmCtx.lineTo(graphStartX + t, centerY + vel * scaleV);
+                }
+            }
+            shmCtx.stroke();
+            
+            // Acceleration (red)
+            shmCtx.strokeStyle = '#ff3333';
+            shmCtx.beginPath();
+            for (let t = 0; t < 500; t += 2) {
+                const time = shmTime - (500 - t) * 0.01;
+                const acc = -A * omega * omega * Math.cos(omega * time + phi);
+                if (t === 0) {
+                    shmCtx.moveTo(graphStartX + t, centerY + acc * scaleA);
+                } else {
+                    shmCtx.lineTo(graphStartX + t, centerY + acc * scaleA);
+                }
+            }
+            shmCtx.stroke();
+            
+            // Legend
+            shmCtx.font = '14px Arial';
+            shmCtx.fillStyle = '#0066ff';
+            shmCtx.fillText('Position', graphStartX + 10, 30);
+            shmCtx.fillStyle = '#00cc66';
+            shmCtx.fillText('Velocity', graphStartX + 100, 30);
+            shmCtx.fillStyle = '#ff3333';
+            shmCtx.fillText('Acceleration', graphStartX + 200, 30);
+        }
+        
+        function animateSHM() {
+            if (shmAnimating) {
+                shmTime += 0.05;
+                drawSHM();
+                requestAnimationFrame(animateSHM);
+            }
+        }
+        
+        function toggleSHMAnimation() {
+            shmAnimating = !shmAnimating;
+            if (shmAnimating) animateSHM();
+        }
+        
+        function resetSHM() {
+            shmTime = 0;
+            drawSHM();
+        }
+        
+        // ===== PENDULUM VISUALIZATION =====
+        const pendulumCanvas = document.getElementById('pendulumCanvas');
+        const pendulumCtx = pendulumCanvas.getContext('2d');
+        let pendulumTime = 0;
+        let pendulumAnimating = false;
+        
+        function updatePendulumLabel() {
+            document.getElementById('lengthValue').textContent = document.getElementById('pendulumLength').value;
+            document.getElementById('angleValue').textContent = document.getElementById('pendulumAngle').value;
+            document.getElementById('gravityValue').textContent = document.getElementById('gravity').value;
+            
+            const L = parseFloat(document.getElementById('pendulumLength').value) / 100; // Convert to meters
+            const g = parseFloat(document.getElementById('gravity').value);
+            const T = 2 * Math.PI * Math.sqrt(L / g);
+            const f = 1 / T;
+            
+            document.getElementById('pendulumPeriod').textContent = T.toFixed(2);
+            document.getElementById('pendulumFrequency').textContent = f.toFixed(2);
+        }
+        
+        function drawPendulum() {
+            const L = parseFloat(document.getElementById('pendulumLength').value);
+            const theta0 = parseFloat(document.getElementById('pendulumAngle').value) * Math.PI / 180;
+            const g = parseFloat(document.getElementById('gravity').value);
+            
+            const omega = Math.sqrt(g * 100 / L); // Scale for visualization
+            const theta = theta0 * Math.cos(omega * pendulumTime);
+            
+            pendulumCtx.clearRect(0, 0, pendulumCanvas.width, pendulumCanvas.height);
+            
+            const pivotX = pendulumCanvas.width / 2;
+            const pivotY = 50;
+            const bobX = pivotX + L * Math.sin(theta);
+            const bobY = pivotY + L * Math.cos(theta);
+            
+            // Draw pivot
+            pendulumCtx.fillStyle = '#333';
+            pendulumCtx.beginPath();
+            pendulumCtx.arc(pivotX, pivotY, 5, 0, Math.PI * 2);
+            pendulumCtx.fill();
+            
+            // Draw string
+            pendulumCtx.strokeStyle = '#333';
+            pendulumCtx.lineWidth = 2;
+            pendulumCtx.beginPath();
+            pendulumCtx.moveTo(pivotX, pivotY);
+            pendulumCtx.lineTo(bobX, bobY);
+            pendulumCtx.stroke();
+            
+            // Draw bob
+            pendulumCtx.fillStyle = '#667eea';
+            pendulumCtx.beginPath();
+            pendulumCtx.arc(bobX, bobY, 20, 0, Math.PI * 2);
+            pendulumCtx.fill();
+            
+            // Draw reference arc
+            pendulumCtx.strokeStyle = '#ccc';
+            pendulumCtx.lineWidth = 1;
+            pendulumCtx.beginPath();
+            pendulumCtx.arc(pivotX, pivotY, L, -Math.PI/2 - theta0, -Math.PI/2 + theta0);
+            pendulumCtx.stroke();
+        }
+        
+        function animatePendulum() {
+            if (pendulumAnimating) {
+                pendulumTime += 0.05;
+                drawPendulum();
+                requestAnimationFrame(animatePendulum);
+            }
+        }
+        
+        function togglePendulumAnimation() {
+            pendulumAnimating = !pendulumAnimating;
+            if (pendulumAnimating) animatePendulum();
+        }
+        
+        function resetPendulum() {
+            pendulumTime = 0;
+            drawPendulum();
+        }
+        
+        // ===== STRING STANDING WAVE =====
+        const stringCanvas = document.getElementById('stringCanvas');
+        const stringCtx = stringCanvas.getContext('2d');
+        let stringTime = 0;
+        let stringAnimating = false;
+        
+        function updateStringLabel() {
+            const n = parseInt(document.getElementById('stringHarmonic').value);
+            document.getElementById('stringHarmonicValue').textContent = n;
+            document.getElementById('stringSpeedValue').textContent = document.getElementById('stringSpeed').value;
+            document.getElementById('stringWavelength').textContent = `2L/${n}`;
+            document.getElementById('stringFrequency').textContent = n;
+            document.getElementById('stringNodes').textContent = n + 1;
+            document.getElementById('stringAntinodes').textContent = n;
+        }
+        
+        function drawString() {
+            const n = parseInt(document.getElementById('stringHarmonic').value);
+            const speed = parseFloat(document.getElementById('stringSpeed').value);
+            
+            stringCtx.clearRect(0, 0, stringCanvas.width, stringCanvas.height);
+            
+            const L = stringCanvas.width - 100;
+            const centerY = stringCanvas.height / 2;
+            const A = 50;
+            
+            // Draw string
+            stringCtx.strokeStyle = '#667eea';
+            stringCtx.lineWidth = 3;
+            stringCtx.beginPath();
+            
+            for (let x = 50; x <= 50 + L; x += 2) {
+                const position = (x - 50) / L;
+                const y = centerY + A * Math.sin(n * Math.PI * position) * Math.cos(speed * stringTime);
+                if (x === 50) {
+                    stringCtx.moveTo(x, y);
+                } else {
+                    stringCtx.lineTo(x, y);
+                }
+            }
+            stringCtx.stroke();
+            
+            // Draw nodes
+            stringCtx.fillStyle = '#ff3333';
+            for (let i = 0; i <= n; i++) {
+                const x = 50 + L * i / n;
+                stringCtx.beginPath();
+                stringCtx.arc(x, centerY, 5, 0, Math.PI * 2);
+                stringCtx.fill();
+            }
+            
+            // Draw antinodes
+            stringCtx.fillStyle = '#00cc66';
+            for (let i = 0; i < n; i++) {
+                const x = 50 + L * (i + 0.5) / n;
+                const y = centerY + A * Math.cos(speed * stringTime);
+                stringCtx.beginPath();
+                stringCtx.arc(x, y, 5, 0, Math.PI * 2);
+                stringCtx.fill();
+            }
+            
+            // Labels
+            stringCtx.font = '14px Arial';
+            stringCtx.fillStyle = '#333';
+            stringCtx.fillText('Fixed End', 10, centerY - 10);
+            stringCtx.fillText('Fixed End', stringCanvas.width - 80, centerY - 10);
+        }
+        
+        function animateString() {
+            if (stringAnimating) {
+                stringTime += 0.1;
+                drawString();
+                requestAnimationFrame(animateString);
+            }
+        }
+        
+        function toggleStringAnimation() {
+            stringAnimating = !stringAnimating;
+            if (stringAnimating) animateString();
+        }
+        
+        // ===== PIPE STANDING WAVE =====
+        const pipeCanvas = document.getElementById('pipeCanvas');
+        const pipeCtx = pipeCanvas.getContext('2d');
+        let pipeTime = 0;
+        let pipeAnimating = false;
+        
+        function updatePipeVisualization() {
+            const n = parseInt(document.getElementById('pipeHarmonic').value);
+            document.getElementById('pipeWavelength').textContent = `4L/${n}`;
+            document.getElementById('pipeFrequency').textContent = n;
+            drawPipe();
+        }
+        
+        function drawPipe() {
+            const n = parseInt(document.getElementById('pipeHarmonic').value);
+            
+            pipeCtx.clearRect(0, 0, pipeCanvas.width, pipeCanvas.height);
+            
+            const L = 500;
+            const startX = 150;
+            const centerY = pipeCanvas.height / 2;
+            const A = 60;
+            
+            // Draw pipe walls
+            pipeCtx.strokeStyle = '#333';
+            pipeCtx.lineWidth = 4;
+            pipeCtx.strokeRect(startX, centerY - 80, L, 160);
+            
+            // Closed end marker
+            pipeCtx.fillStyle = '#666';
+            pipeCtx.fillRect(startX, centerY - 80, 10, 160);
+            
+            // Draw wave
+            pipeCtx.strokeStyle = '#667eea';
+            pipeCtx.lineWidth = 3;
+            pipeCtx.beginPath();
+            
+            for (let x = startX; x <= startX + L; x += 2) {
+                const position = (x - startX) / L;
+                const y = centerY + A * Math.sin(n * Math.PI * position / 2) * Math.cos(pipeTime);
+                if (x === startX) {
+                    pipeCtx.moveTo(x, y);
+                } else {
+                    pipeCtx.lineTo(x, y);
+                }
+            }
+            pipeCtx.stroke();
+            
+            // Labels
+            pipeCtx.font = '16px Arial';
+            pipeCtx.fillStyle = '#333';
+            pipeCtx.fillText('Closed', startX - 50, centerY);
+            pipeCtx.fillText('Open', startX + L + 10, centerY);
+        }
+        
+        function animatePipe() {
+            if (pipeAnimating) {
+                pipeTime += 0.1;
+                drawPipe();
+                requestAnimationFrame(animatePipe);
+            }
+        }
+        
+        function togglePipeAnimation() {
+            pipeAnimating = !pipeAnimating;
+            if (pipeAnimating) animatePipe();
+        }
+        
+        // Initialize all visualizations
+        drawSHM();
+        updatePendulumLabel();
+        drawPendulum();
+        updateStringLabel();
+        drawString();
+        updatePipeVisualization();
+        updateScore();
+    </script>
+</body>
+</html>
